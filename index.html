@@ -1,0 +1,174 @@
+import tkinter as tk
+from tkinter import ttk
+
+data = {
+    "English": {
+        "title": "Village Information Portal",
+        "home": "Welcome to the Village Information Portal.\nPlease select a facility to view details.",
+        "facilities": {
+
+            "Primary School":
+            "Primary School:\nClasses: 1st to 4th.\nTotal Students: 200.",
+
+            "Secondary School":
+            "Secondary School:\nClasses: 5th to 10th.\nTotal Students: 450.",
+
+            "Higher Secondary School":
+            "Higher Secondary School (11–12):\nStreams:\n- Arts\n- Science\n- Commerce\nTotal Students: 400.",
+
+            
+            "Health Center":
+            "Health Center:\nOpen 24/7.\n2 Doctors and 4 Nurses available.\nBasic laboratory testing facility.\nAmbulance service available.\nFree vaccination programs conducted monthly.",
+
+            "Water Supply":
+            "Water Supply:\nClean drinking water available.\nWater tank capacity: 50,000 liters.\nDaily water supply to all households.\nRegular water quality testing.\nUnderground drainage system available.",
+
+            "Public Library":
+            "Public Library:\nMore than 5,000 books.\nOpen 9 AM to 6 PM.\nSeparate reading section for students.\nFree newspaper and magazine access.\nDigital learning corner with computers.",
+
+            "Bus Stop":
+            "Bus Stop:\nConnected to nearby city.\nBuses every 30 minutes.\nShelter with seating facility.\nDaily connectivity to district headquarters.\nOnline ticket booking facility available."
+        }
+    },
+
+    
+    "Marathi": {
+        "title": "ग्राम माहिती पोर्टल",
+        "home": "ग्राम माहिती पोर्टलमध्ये आपले स्वागत आहे.\nकृपया सुविधा निवडा.",
+        "facilities": {
+
+            "Primary School":
+            "प्राथमिक शाळा:\nइयत्ता 1 ते 4.\nविद्यार्थी: 200.",
+
+            "Secondary School":
+            "माध्यमिक शाळा:\nइयत्ता 5 ते 10.\nविद्यार्थी: 450.",
+
+            "Higher Secondary School":
+            "उच्च माध्यमिक शाळा:\n- कला\n- विज्ञान\n- वाणिज्य\nविद्यार्थी: 400.",
+
+            "Health Center":
+            "आरोग्य केंद्र:\n24 तास खुले.\n2 डॉक्टर व 4 परिचारिका.\nप्रयोगशाळा सुविधा उपलब्ध.\nरुग्णवाहिका सेवा उपलब्ध.\nलसीकरण मोहीम दर महिन्याला.",
+
+            "Water Supply":
+            "पाणी पुरवठा:\nशुद्ध पिण्याचे पाणी.\n50,000 लिटर टाकी क्षमता.\nदररोज पाणी वितरण.\nपाणी तपासणी नियमित.",
+
+            "Public Library":
+            "सार्वजनिक वाचनालय:\n5,000 पुस्तके.\nसकाळी 9 ते संध्याकाळी 6.\nविद्यार्थ्यांसाठी वाचन कक्ष.\nसंगणक सुविधा उपलब्ध.",
+
+            "BUS STOP":
+            "बस थांबा:\nजवळच्या शहराशी जोडलेले.\nप्रत्येक 30 मिनिटांनी बस.\nबस शेड व आसन व्यवस्था."
+        }
+    },
+
+
+    "Hindi": {
+        "title": "ग्राम जानकारी पोर्टल",
+        "home": "ग्राम जानकारी पोर्टल में आपका स्वागत है।\nकृपया सुविधा चुनें।",
+        "facilities": {
+
+            "Primary School":
+            "प्राथमिक विद्यालय:\nकक्षा 1 से 4.\nछात्र: 200.",
+
+            "Secondary School":
+            "माध्यमिक विद्यालय:\nकक्षा 5 से 10.\nछात्र: 450.",
+
+            "Higher Secondary School":
+            "उच्च माध्यमिक विद्यालय:\n- कला\n- विज्ञान\n- वाणिज्य\nविद्यार्थी: 400.",
+
+            "Health Center":
+            "स्वास्थ्य केंद्र:\n24 घंटे खुला.\n2 डॉक्टर और 4 नर्स.\nप्रयोगशाला सुविधा उपलब्ध.\nएम्बुलेंस सेवा उपलब्ध.\nमासिक टीकाकरण कार्यक्रम.",
+
+            "Water Supply":
+            "जल आपूर्ति:\nशुद्ध पेयजल उपलब्ध.\n50,000 लीटर टंकी क्षमता.\nदैनिक जल वितरण.\nनियमित जल परीक्षण.",
+
+            "Public Library":
+            "सार्वजनिक पुस्तकालय:\n5,000 से अधिक पुस्तकें.\nसुबह 9 से शाम 6.\nअध्ययन कक्ष उपलब्ध.\nकंप्यूटर सुविधा.",
+
+            "Bus Stop":
+            "बस स्टॉप:\nनिकट शहर से जुड़ा.\nहर 30 मिनट में बस.\nप्रतीक्षालय सुविधा."
+        }
+    }
+}
+
+
+root = tk.Tk()
+root.geometry("950x600")
+root.title("Village Information Portal")
+root.resizable(False, False)
+
+def change_language(event):
+    lang = language_var.get()
+    title_label.config(text=data[lang]["title"])
+    show_home()
+
+def show_info(facility):
+    lang = language_var.get()
+    info_text.delete(1.0, tk.END)
+    info_text.insert(tk.END, data[lang]["facilities"][facility])
+
+def show_home():
+    lang = language_var.get()
+    info_text.delete(1.0, tk.END)
+    info_text.insert(tk.END, data[lang]["home"])
+
+title_label = tk.Label(root,
+                       text=data["English"]["title"],
+                       font=("Arial", 20, "bold"))
+title_label.pack(pady=15)
+
+language_var = tk.StringVar()
+language_combo = ttk.Combobox(root,
+                              textvariable=language_var,
+                              values=["English", "Marathi", "Hindi"],
+                              state="readonly",
+                              width=20)
+language_combo.set("English")
+language_combo.pack(pady=5)
+language_combo.bind("<<ComboboxSelected>>", change_language)
+
+button_frame = tk.Frame(root)
+button_frame.pack(pady=20)
+
+facilities = list(data["English"]["facilities"].keys())
+
+row = 0
+col = 0
+
+for facility in facilities:
+    btn = tk.Button(button_frame,
+                    text=facility,
+                    width=25,
+                    height=2,
+                    bg="#AED6F1",
+                    command=lambda f=facility: show_info(f))
+    btn.grid(row=row, column=col, padx=10, pady=10)
+
+    col += 1
+    if col == 3:
+        col = 0
+        row += 1
+
+home_btn = tk.Button(root,
+                     text="Back to Home",
+                     width=20,
+                     height=2,
+                     bg="#F5B041",
+                     command=show_home)
+home_btn.pack(pady=10)
+
+info_frame = tk.Frame(root)
+info_frame.pack(pady=20)
+
+info_text = tk.Text(info_frame,
+                    height=18,
+                    width=115,
+                    font=("Arial", 12))
+info_text.pack(side="left")
+
+scrollbar = tk.Scrollbar(info_frame, command=info_text.yview)
+scrollbar.pack(side="right", fill="y")
+info_text.config(yscrollcommand=scrollbar.set)
+
+show_home()
+
+root.mainloop()
